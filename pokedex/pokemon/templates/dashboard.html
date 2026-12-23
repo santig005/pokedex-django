@@ -79,7 +79,12 @@
     <div class="container">
         <h1 class="text-center mb-4">PokeAnalytics</h1>
 
-        <!-- Tabla 1: Peso entre 30 y 80 -->
+        {% if api_error %}
+        <div class="alert alert-warning" role="alert">
+            No se pudo consultar PokeAPI en este momento. Recarga la página en unos minutos.
+        </div>
+        {% else %}
+        <!-- Todos los Pokemon -->
         <h3>⚖️ Todos los 50 pokemones</h3>
         {% include "table.html" with pokemon_list=all_pokemon %}
         
@@ -102,7 +107,7 @@
                 <tr>
                     <th>ID</th>
                     <th>Nombre original</th>
-                    <th>Nombre rerversado</th>
+                    <th>Nombre reversado</th>
                     <th>Tipos</th>
                     <th>Altura</th>
                     <th>Peso</th>
@@ -125,10 +130,11 @@
                 {% endfor %}
             </tbody>
         </table>
+        {% endif %}
     </div>
 
     <footer class="bg-dark text-white text-center py-3 mt-4">
-        <div class="container">
+        <div>
             <p class="mb-0">© 2023 Professor Oak's Laboratory. All Pokémon data from PokeAPI</p>
         </div>
     </footer>
